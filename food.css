@@ -1,0 +1,44 @@
+.food-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding-bottom: 48px;
+}
+
+.food-categories > .food-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.food-card:hover h2,
+.food-card:focus-visible h2 {
+  text-decoration: underline;
+}
+
+.food-card > img,
+.food-detail-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.food-card > img {
+  margin-bottom: 16px;
+}
+
+.food-detail-image {
+  max-width: 720px;
+  margin: 24px auto;
+}
+
+.food-recommendation + .food-recommendation {
+  margin-top: 24px;
+}
+
+@media (max-width: 700px) {
+  .food-categories {
+    grid-template-columns: 1fr;
+  }
+}
