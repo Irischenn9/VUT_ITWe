@@ -1,0 +1,40 @@
+/* Shorter hero for the events page. */
+.events-hero {
+  padding: 3rem 0;
+}
+
+/* The left border forms the timeline. */
+.timeline {
+  list-style: none;
+  border-left: 2px solid #c47b3d;
+  margin: 2rem 0 2rem .5rem;
+  padding-left: 1.5rem;
+}
+
+.timeline-event {
+  position: relative;
+  padding: 0 0 1.5rem;
+}
+
+/* Add a dot beside each event without extra HTML. */
+.timeline-event::before {
+  content: "";
+  position: absolute;
+  top: .45rem;
+  left: -1.5rem;
+  transform: translateX(calc(-50% - 1px));
+  width: .75rem;
+  height: .75rem;
+  border-radius: 50%;
+  background: #c47b3d;
+}
+
+.event-month {
+  margin: 0 0 .4rem;
+  color: #235a54;
+  font-weight: bold;
+}
+
+.timeline-event p:last-child {
+  margin: 0;
+}
