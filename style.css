@@ -65,3 +65,51 @@ footer .wrap { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space
 .section-jump a { border: 1px solid var(--border); border-radius: .25rem; padding: .3rem .65rem; text-decoration: none; }
 .section-jump a:hover { background: #fffdf6; text-decoration: underline; }
 .section-jump + .section { padding-top: 1.7rem; }
+
+.hero.history-hero {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(15, 41, 44, 0.88) 0%,
+      rgba(15, 41, 44, 0.55) 50%,
+      rgba(15, 41, 44, 0.15) 100%
+    ),
+    url("images/history-hero.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.history-cards .card > img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.history-cards .card > img + h3 {
+  margin-top: 16px;
+}
+
+article.section.wrap > figure {
+  text-align: center;
+}
+
+article.section.wrap > figure {
+  width: min(100%, 720px);
+  margin: 24px auto;
+  text-align: center;
+}
+
+article.section.wrap > figure > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+
+article.section.wrap > figure > figcaption {
+  margin-top: 8px;
+}
