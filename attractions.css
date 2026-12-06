@@ -1,0 +1,23 @@
+/* Only the attractions page uses these classes. */
+.attractions-hero {
+  padding: 3rem 0;
+}
+
+/* Automatically fit 1, 2 or 3 columns within the shared page width. */
+.attraction-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+/* Give every photo the same shape without stretching it. */
+.attraction-cards img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: .25rem;
+  margin-bottom: 1rem;
+}
+
+.photo-credit {
+  font-size: .75rem;
+  margin-top: .5rem;
+}
