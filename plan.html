@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plan Your Visit | Kaohsiung Travel Guide</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="plan.css">
   <script src="menu.js" defer></script>
 </head>
 <body>
@@ -13,24 +14,170 @@
     <div class="header-inner">
       <a class="brand" href="index.html">Explore <strong>Kaohsiung</strong></a>
       <button class="menu" type="button" aria-controls="primary" aria-expanded="false" hidden>Menu</button>
-      <nav id="primary" aria-label="Main navigation"><a href="index.html">Home</a><a href="history.html">History</a><a href="attractions.html">Attractions</a><a href="food.html">Food</a><a href="events.html">Events</a><a href="plan.html" aria-current="page">Plan Your Visit</a></nav>
+      <nav id="primary" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="history.html">History</a>
+        <a href="attractions.html">Attractions</a>
+        <a href="food.html">Food</a>
+        <a href="events.html">Events</a>
+        <a href="plan.html" aria-current="page">Plan Your Visit</a>
+      </nav>
     </div>
   </header>
+
   <main id="main">
-    <section class="hero">
-      <div class="wrap"><h1>Plan your visit</h1><p>Pick a day trip, find your ride, and get visitor information.</p></div>
+    <section class="hero plan-hero">
+      <div class="wrap">
+        <h1>Plan your visit</h1>
+        <p>Explore the harbor, discover local art, or spend a day in the countryside.</p>
+      </div>
     </section>
-    <nav class="section-jump wrap" aria-label="Plan your visit sections">
-      <a href="#itineraries">One-day itineraries</a>
-      <a href="#getting-around">Getting around</a>
-      <a href="#visitor-services">Visitor services</a>
-    </nav>
-<section class="section wrap" id="itineraries"><h2>One-day itineraries</h2><div class="cards">
-      <article class="card"><h3>Harbor day</h3><ol><li>Walk through Pier-2 in the morning.</li><li>Take the ferry to Cijin for lunch and a walk by the sea.</li><li>Return to the city for dinner at Ruifeng Night Market.</li></ol></article>
-      <article class="card" id="concert-day"><h3>Concert day</h3><ol><li>Start with breakfast in Yancheng.</li><li>Explore Pier-2 and have an early dinner near the harbor.</li><li>Head to the Kaohsiung Music Center for a show.</li></ol></article></div></section>
-<section class="section wrap" id="getting-around"><h2>Getting around</h2><div class="cards"><article class="card"><h3>MRT</h3><p>Use the MRT to cross the city. Check the station and exit closest to your destination.</p><a class="arrow" href="https://www.krtc.com.tw/eng/">MRT and light rail information <span aria-hidden="true">↗</span></a></article><article class="card"><h3>Light rail</h3><p>Take the light rail to the waterfront around Pier-2 and the Kaohsiung Music Center.</p></article><article class="card"><h3>Ferry</h3><p>Ride from Gushan to Cijin for a short trip across the harbor.</p></article></div></section>
-<section class="section wrap" id="visitor-services"><h2>Visitor services</h2><div class="cards"><article class="card"><h3>Tourist information</h3><p>Use the city tourism website to find visitor centers, addresses, opening hours, and destination information.</p><a class="arrow" href="https://khh.travel/en/">Kaohsiung Travel <span aria-hidden="true">↗</span></a></article><article class="card"><h3>Transport information</h3><p>Check current routes and timetables before you travel.</p><a class="arrow" href="https://www.krtc.com.tw/eng/">Kaohsiung Metro <span aria-hidden="true">↗</span></a></article><article class="card"><h3>Concert information</h3><p>Check the event organizer’s announcement for tickets, entry rules, and opening times.</p><a class="arrow" href="events.html">Browse annual events <span aria-hidden="true">↗</span></a></article></div></section>
+
+    <section class="section wrap" id="itineraries">
+      <h2>Recommended day trips</h2>
+      <p>Choose a route that suits your interests. Each is a suggested one-day trip.</p>
+      <article class="card route" id="harbor">
+        <p class="route-label">Route 01 · One day</p>
+        <h3>Harbor &amp; seaside</h3>
+        <p>Explore harbor art, enjoy local seafood and watch the sunset by the sea.</p>
+        <div class="route-photos">
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/Pier-2_Art_Center.jpg"
+                 alt="Pier-2 Art Center" loading="lazy" width="400" height="300">
+            <figcaption>Pier-2 Art Center<br>
+              <a href="https://commons.wikimedia.org/wiki/File:Pier-2_Art_Center.jpg">Anav Rin</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Gushan_Ferry_Station-20250403.jpg"
+                 alt="Gushan Ferry Station" loading="lazy" width="400" height="300">
+            <figcaption>Gushan Ferry Station<br>
+              <a href="https://commons.wikimedia.org/wiki/File:Gushan_Ferry_Station-20250403.jpg">Allervous</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/%E9%AB%98%E9%9B%84%E5%B8%82%E6%97%97%E6%B4%A5%E5%8D%80_%E6%97%97%E6%B4%A5%E6%B2%99%E7%81%98_Cijin_Beach_%28Cijin%2CKaohsiung_City%29_-_panoramio.jpg"
+                 alt="Cijin Beach" loading="lazy" width="400" height="300">
+            <figcaption>Cijin Beach<br>
+              <a href="https://commons.wikimedia.org/wiki/File:%E9%AB%98%E9%9B%84%E5%B8%82%E6%97%97%E6%B4%A5%E5%8D%80_%E6%97%97%E6%B4%A5%E6%B2%99%E7%81%98_Cijin_Beach_%28Cijin%2CKaohsiung_City%29_-_panoramio.jpg">Chi-Hung Lin</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="route-content">
+          <div>
+            <h4>Suggested itinerary</h4>
+            <ol>
+              <li><strong>Morning:</strong> Explore <a href="attractions.html#pier">Pier-2 Art Center</a>.</li>
+              <li><strong>Afternoon:</strong> Travel to Gushan Ferry Station, take the ferry to <a href="attractions.html#cijin">Cijin</a> and try seafood on Cijin Old Street.</li>
+              <li><strong>Evening:</strong> Enjoy the sunset at Cijin Beach.</li>
+            </ol>
+            <p><strong>Transport:</strong> MRT, light rail, walking and ferry</p>
+            <p class="route-note">Take the ferry between the two walking routes.</p>
+          </div>
+          <div>
+            <h4>Area map</h4>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d7366.055849758339!2d120.2679893428441!3d22.6154323717355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e2!4m5!1s0x346e047620e1c45b%3A0xe6d6d1bd1c764df2!2sThe%20Pier2%20Art%20Center%2C%20No.%201%E8%99%9F%2C%20Dayong%20Rd%2C%20Xinhua%20Village%2C%20Yancheng%20District%2C%20Kaohsiung%20City%2C%20Taiwan%20803!3m2!1d22.619980299999998!2d120.2815287!4m5!1s0x346e03f1897d2e6b%3A0xee1fb2bca5e2de95!2sCijin%20Old%20Street%2C%20Miaoqian%20Rd%2C%20Qijin%20District%2C%20Kaohsiung%20City%2C%20Taiwan%20805!3m2!1d22.6133492!2d120.26863449999999!4m5!1s0x346e03ec013de4e9%3A0xc2883195ae91460b!2sCijin%20Beach%2C%20No.%201%E8%99%9F%2C%20Miaoqian%20Rd%2C%20Zhenxing%20Village%2C%20Qijin%20District%2C%20Kaohsiung%20City%2C%20Taiwan%20805!3m2!1d22.610174999999998!2d120.26692109999999!5e0!3m2!1sen!2scz!4v1796597834016!5m2!1sen!2scz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </article>
+
+      <article class="card route" id="city-arts">
+        <p class="route-label">Route 02 · One day</p>
+        <h3>City &amp; arts</h3>
+        <p>Discover contemporary architecture, public art and urban life.</p>
+        <div class="route-photos">
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/National_Kaohsiung_Center_for_the_Arts.JPG"
+                 alt="Weiwuying Arts Center" loading="lazy" width="400" height="300">
+            <figcaption>Weiwuying Arts Center<br>
+              <a href="https://commons.wikimedia.org/wiki/File:National_Kaohsiung_Center_for_the_Arts.JPG">Jimmy3357569</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Dadong_Arts_Center_NO1_ByZhen.jpg"
+                 alt="Dadong Arts Center" loading="lazy" width="400" height="300">
+            <figcaption>Dadong Arts Center<br>
+              <a href="https://commons.wikimedia.org/wiki/File:Dadong_Arts_Center_NO1_ByZhen.jpg">LingZhenWu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Dome_of_Light%2C_Kaohsiung.JPG"
+                 alt="Dome of Light" loading="lazy" width="400" height="300">
+            <figcaption>Dome of Light<br>
+              <a href="https://commons.wikimedia.org/wiki/File:Dome_of_Light%2C_Kaohsiung.JPG">Rybloo</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="route-content">
+          <div>
+            <h4>Suggested itinerary</h4>
+            <ol>
+              <li><strong>Morning:</strong> Visit <a href="attractions.html#weiwuying">Weiwuying Arts Center</a> and Dadong Arts Center.</li>
+              <li><strong>Afternoon:</strong> See the <a href="attractions.html#dome">Dome of Light</a> at Formosa Boulevard Station.</li>
+              <li><strong>Evening:</strong> Walk through Central Park and nearby shopping streets.</li>
+            </ol>
+            <p><strong>Transport:</strong> MRT and walking</p>
+            
+          </div>
+          <div>
+            <h4>Area map</h4>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d29462.352304223557!2d120.30152903103226!3d22.62416509850754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e3!4m5!1s0x346e04b4a82164fd%3A0xfc0458161ba32226!2sNational%20Kaohsiung%20Center%20for%20the%20Arts-Weiwuying%2C%20No.%201%E8%99%9F%2C%20Sanduo%201st%20Rd%2C%20Xinqiang%20Village%2C%20Fengshan%20District%2C%20Kaohsiung%20City%2C%20Taiwan%20830!3m2!1d22.623000299999998!2d120.34244149999999!4m5!1s0x346e0487a6961a53%3A0x8c3f9620fe144c21!2sKaohsiung%20Central%20Park%2C%20No.%2011%E8%99%9F%2C%20Zhongshan%201st%20Rd%2C%20Rongzhi%20Village%2C%20Qianjin%20District%2C%20Kaohsiung%20City%2C%20Taiwan%20801!3m2!1d22.6249002!2d120.3008984!5e0!3m2!1sen!2scz!4v1796598124273!5m2!1sen!2scz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </article>
+
+      <article class="card route" id="hakka">
+        <p class="route-label">Route 03 · One day</p>
+        <h3>Hakka countryside</h3>
+        <p>Experience traditional Hakka culture, local crafts and rural landscapes.</p>
+        <div class="route-photos">
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/43/Meinong-chong-chieng-lake.jpg"
+                 alt="Meinong Lake" loading="lazy" width="400" height="300">
+            <figcaption>Meinong Lake<br>
+              <a href="https://commons.wikimedia.org/wiki/File:Meinong-chong-chieng-lake.jpg">Prattflora</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/71/%E7%BE%8E%E6%BF%83%E6%B0%91%E4%BF%97%E6%9D%91%E7%9A%84%E7%B4%99%E5%82%98.jpg"
+                 alt="Traditional oil-paper umbrellas in Meinong" loading="lazy" width="400" height="300">
+            <figcaption>Traditional oil-paper umbrellas in Meinong<br>
+              <a href="https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E6%BF%83%E6%B0%91%E4%BF%97%E6%9D%91%E7%9A%84%E7%B4%99%E5%82%98.jpg">WEI, WAN-CHEN</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/%E7%BE%8E%E6%BF%83%E5%AE%A2%E5%AE%B6%E6%96%87%E7%89%A9%E9%A4%A8105.jpg"
+                 alt="Meinong Hakka Culture Museum" loading="lazy" width="400" height="300">
+            <figcaption>Meinong Hakka Culture Museum<br>
+              <a href="https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E6%BF%83%E5%AE%A2%E5%AE%B6%E6%96%87%E7%89%A9%E9%A4%A8105.jpg">WEI, WAN-CHEN</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="route-content">
+          <div>
+            <h4>Suggested itinerary</h4>
+            <ol>
+              <li><strong>Morning:</strong> Explore the paths around Meinong Lake.</li>
+              <li><strong>Afternoon:</strong> Visit Yong'an Old Street for Hakka food, and learn about local crafts at Meinong Hakka Culture Museum.</li>
+              <li><strong>Late afternoon:</strong> Cycle through the countryside if time allows.</li>
+            </ol>
+            <p><strong>Transport:</strong> Bus or car to Meinong; bicycle or walking locally</p>
+            <p class="route-note">Check museum opening hours and bicycle availability before your trip.</p>
+          </div>
+          <div>
+            <h4>Area map</h4>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d7350.438939540112!2d120.54505614287237!3d22.90527449991764!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e1!4m5!1s0x346e422087738e51%3A0x6768d416f894b0f0!2sMeinong%20Lake%2C%20Meinong%20District%2C%20Kaohsiung%20City%2C%20Taiwan%20843!3m2!1d22.908059899999998!2d120.55453329999999!4m5!1s0x346e41f049bfb253%3A0xadeb1135bc89e370!2sYong'an%20Old%20Street%2C%20No.%20237%E8%99%9F%2C%20Yong'an%20Rd%2C%20Tai'an%20Village%2C%20Meinong%20District%2C%20Kaohsiung%20City%2C%20Taiwan%20843!3m2!1d22.899454499999997!2d120.541844!4m5!1s0x346e4226c3658443%3A0xac17a026755be856!2sMeinong%20Hakka%20Cultural%20Museum%2C%20No.%2049-3%E8%99%9F%2C%20Minzu%20Rd%2C%20Guangde%20Village%2C%20Meinong%20District%2C%20Kaohsiung%20City%2C%20Taiwan%20843!3m2!1d22.9110046!2d120.5575611!5e0!3m2!1sen!2scz!4v1796598201444!5m2!1sen!2scz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </article>
+    </section>
   </main>
-  <footer><div class="wrap"><a class="brand" href="index.html">Explore <strong>Kaohsiung</strong></a><a href="plan.html#visitor-services">Visitor Services</a></div></footer>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="index.html">Explore <strong>Kaohsiung</strong></a>
+      <a href="plan.html#visitor-services">Visitor Services</a>
+    </div>
+  </footer>
 </body>
 </html>

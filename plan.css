@@ -1,0 +1,68 @@
+/* Styles used only on the Plan Your Visit page. */
+.plan-hero {
+  padding: 3rem 0;
+}
+
+.route {
+  margin-bottom: 1.5rem;
+}
+
+.route-label {
+  color: #235a54;
+  font-size: .85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Three photos with the same aspect ratio. */
+.route-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin: .5rem 0 1.5rem;
+}
+
+.route-photos figure { margin: 0; }
+.route-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e6e5d9;
+  border-radius: .25rem;
+}
+.route-photos figcaption {
+  font-size: .78rem;
+  overflow-wrap: anywhere;
+}
+
+/* Place the itinerary next to the map. */
+.route-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.route-content h4 { margin: 0 0 .75rem; }
+.route-content ol { padding-left: 1.25rem; }
+.route-content iframe {
+  display: block;
+  width: 100%;
+  height: 280px;
+  border: 0;
+  border-radius: .25rem;
+  background: #e6e5d9;
+}
+.route-links {
+  display: grid;
+  gap: .3rem;
+  margin-top: .75rem;
+  font-size: .9rem;
+}
+.route-note { font-size: .85rem; }
+
+/* Stack the itinerary and map on small screens. */
+@media (max-width: 700px) {
+  .route-content { grid-template-columns: 1fr; }
+  .route-photos { gap: .4rem; }
+}
