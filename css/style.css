@@ -100,9 +100,6 @@ footer .wrap { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space
   margin-top: 16px;
 }
 
-article.section.wrap > figure {
-  text-align: center;
-}
 
 article.section.wrap > figure {
   width: min(100%, 720px);
@@ -122,76 +119,6 @@ article.section.wrap > figure > figcaption {
   margin-top: 8px;
 }
 
-/* Food page */
-.food-category-links {
-  margin-top: 20px;
-}
-
-.food-category-links > .card {
-  display: block;
-  padding: 16px;
-  color: inherit;
-  font-weight: 600;
-  text-align: center;
-  text-decoration: none;
-}
-
-.food-category-links > .card:hover,
-.food-category-links > .card:focus-visible {
-  text-decoration: underline;
-}
-
-.food-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  padding-bottom: 48px;
-}
-
-.food-category {
-  scroll-margin-top: 100px;
-}
-
-.food-category-image {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  margin: 12px 0 16px;
-  border-radius: 8px;
-}
-
-.food-recommendations {
-  padding-inline-start: 1.25rem;
-}
-
-.food-recommendations li + li {
-  margin-top: 12px;
-}
-
-@media (max-width: 700px) {
-  .food-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.history-cards > a.food-card {
-  text-decoration: none;
-}
-
-.history-cards > a.food-card:hover > h3,
-.history-cards > a.food-card:focus-visible > h3 {
-  text-decoration: underline;
-}
-
-.food-detail-image {
-  display: block;
-  width: 100%;
-  max-width: 720px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  margin: 24px auto;
-}
 
 .history-cards > a.home-card {
   text-decoration: none;
