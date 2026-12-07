@@ -24,7 +24,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d98435; outline-offs
 .menu { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: .25rem; padding: .35rem .7rem; font: inherit; }
 main { padding-top: 4.5rem; min-height: 75vh; }
 .hero { background: #193d40; color: white; padding: clamp(4rem, 9vw, 8rem) 0; position: relative; }
-.hero.photo { min-height: min(650px, 76svh); display: grid; align-content: center; background: linear-gradient(90deg, #102b30ed, #102b3050 70%, #102b3025), url(images/harbor.jpg) center 52% / cover, #193d40; }
+.hero.photo { min-height: min(650px, 76svh); display: grid; align-content: center; background: linear-gradient(90deg, #102b30ed, #102b3050 70%, #102b3025), url(../images/harbor.jpg) center 52% / cover, #193d40; }
 .hero h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; line-height: 1.09; }
 .hero h1 { font-size: clamp(2.8rem, 8vw, 7rem); max-width: 13ch; letter-spacing: -.05em; margin: 0 0 1.1rem; text-wrap: balance; }
 .hero p { font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 35ch; margin: 0 0 1.35rem; }
@@ -66,19 +66,27 @@ footer .wrap { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space
 .section-jump a:hover { background: #fffdf6; text-decoration: underline; }
 .section-jump + .section { padding-top: 1.7rem; }
 
-.hero.history-hero {
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(15, 41, 44, 0.88) 0%,
-      rgba(15, 41, 44, 0.55) 50%,
-      rgba(15, 41, 44, 0.15) 100%
-    ),
-    url("images/history-hero.jpg");
+/* Topic-page heroes: shared overlay, with a different local image per page. */
+.hero.history-hero,
+.hero.food-hero,
+.hero.attractions-hero,
+.hero.events-hero,
+.hero.plan-hero {
+  background-image: linear-gradient(90deg, #102b30e0, #102b3080 50%, #102b3040), var(--hero-image);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  min-height: clamp(28rem, 42vw, 36rem);
+  padding: 2rem 0;
+  display: grid;
+  align-content: center;
 }
+
+.history-hero { --hero-image: url("../images/history-hero.jpg"); }
+.food-hero { --hero-image: url("../images/food-hero.jpg"); }
+.attractions-hero { --hero-image: url("../images/attractions-hero.jpg"); }
+.events-hero { --hero-image: url("../images/events-hero.jpg"); }
+.plan-hero { --hero-image: url("../images/plan-hero.png"); }
 
 .history-cards .card > img {
   display: block;
@@ -183,13 +191,6 @@ article.section.wrap > figure > figcaption {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   margin: 24px auto;
-}
-
-.hero.food-hero {
-  background:
-    linear-gradient(90deg, #102b30e0, #102b3040),
-    url("images/food-hero.jpg") center / cover no-repeat,
-    #193d40;
 }
 
 .history-cards > a.home-card {
