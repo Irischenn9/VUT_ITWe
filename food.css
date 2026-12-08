@@ -1,0 +1,46 @@
+/* Food cards */
+a.card.food-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.card.food-card:hover,
+a.card.food-card:focus-visible {
+  text-decoration: none;
+}
+
+.food-card:hover h3,
+.food-card:focus-visible h3 {
+  text-decoration: underline;
+}
+
+/* Images */
+.food-card > img,
+.food-detail-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.food-card > img {
+  margin-bottom: 16px;
+}
+
+.food-detail-image {
+  max-width: 720px;
+  margin: 24px auto;
+}
+
+.food-recommendation + .food-recommendation {
+  margin-top: 24px;
+}
+
+.food-detail-image {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 24px auto;
+}
