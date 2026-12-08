@@ -17,20 +17,9 @@ a.card.food-card:focus-visible {
 
 /* Images */
 .food-card > img,
-.food-detail-image {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
 
 .food-card > img {
   margin-bottom: 16px;
-}
-
-.food-detail-image {
-  max-width: 720px;
-  margin: 24px auto;
 }
 
 .food-recommendation + .food-recommendation {
@@ -43,4 +32,6 @@ a.card.food-card:focus-visible {
   max-width: 500px;
   height: auto;
   margin: 24px auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
