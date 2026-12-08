@@ -40,7 +40,7 @@ a.card.food-card:focus-visible {
 .food-detail-image {
   display: block;
   width: 100%;
-  max-width: 720px;
+  max-width: 500px;
   height: auto;
   margin: 24px auto;
 }
