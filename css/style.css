@@ -102,7 +102,7 @@ footer .wrap { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space
 
 
 article.section.wrap > figure {
-  width: min(100%, 720px);
+  width: min(100%, 500px);
   margin: 24px auto;
   text-align: center;
 }
