@@ -46,7 +46,7 @@ a.card.food-card:focus-visible {
 .food-detail-image {
   display: block;
   width: 100%;
-  max-width: 720px;
+  max-width: 500px;
   height: auto;            /* 高度自動計算，仍會依前面設定的寬高比配置 */
   margin: 24px auto;
 }
