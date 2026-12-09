@@ -1,59 +1,216 @@
+/* 全站色彩變數，可透過 var() 在其他規則中使用 */
 :root {
-  color-scheme: light;
-  --ink: #122f32;
-  --deep: #102b30;
-  --paper: #fbf8ef;
-  --accent: #ffce76;
-  --border: #ded8c8;
+  color-scheme: light;   /* 告知瀏覽器頁面採用淺色介面 */
+  --ink: #122f32;        /* 主要文字 */
+  --deep: #102b30;       /* 頁首、頁尾等深色背景 */
+  --paper: #fbf8ef;      /* 頁面底色 */
+  --accent: #ffce76;     /* 強調色 */
+  --border: #ded8c8;     /* 邊框與分隔線 */
 }
+
+/* 元素的指定寬高包含 padding 和 border */
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.65 system-ui, sans-serif; /* 字級 1rem，行高為字級的 1.65 倍 */
+}
+
+/* 連結沿用父元素的文字顏色 */
 a { color: inherit; }
-a:focus-visible, button:focus-visible { outline: 3px solid #d98435; outline-offset: 4px; }
-.skip { position: fixed; top: .5rem; left: .5rem; z-index: 3; background: white; padding: .5rem; transform: translateY(-160%); }
+
+/* 鍵盤等操作觸發可見焦點時，加上外框以辨識目前選取的元素 */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #d98435;
+  outline-offset: 4px;
+}
+
+/* 跳到主要內容的連結，平時往上移出畫面，取得焦點時顯示 */
+.skip {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 3;
+  background: white;
+  padding: .5rem;
+  transform: translateY(-160%);
+}
 .skip:focus { transform: none; }
-.wrap, .header-inner { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
-.masthead { position: fixed; inset: 0 0 auto; z-index: 2; background: var(--deep); color: #fffaf0; }
-.header-inner { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; }
+
+/* 內容容器與頁首內層最多寬 1120px，較窄時兩側各留 1.5rem */
+.wrap, .header-inner {
+  width: min(1120px, calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+/* 頁首固定在視窗頂端，並置於主要內容上方 */
+.masthead {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2;
+  background: var(--deep);
+  color: #fffaf0;
+}
+
+/* 使用 Flexbox 排列品牌與導覽，垂直置中並分散至兩側 */
+.header-inner {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+
+/* 品牌名稱維持單行，並用強調色標示 Kaohsiung */
 .brand { text-decoration: none; font-size: 1.05rem; white-space: nowrap; }
 .brand strong { color: var(--accent); }
+
+/* 主導覽預設橫向排列，滑鼠指向或目前頁面的連結使用強調色 */
 #primary { display: flex; gap: 1.15rem; align-items: center; }
 #primary a { text-decoration: none; font-size: .84rem; white-space: nowrap; }
 #primary a:hover, #primary a[aria-current] { color: var(--accent); }
+
+/* 目前所在頁面的連結另加底線 */
 #primary a[aria-current] { text-decoration: underline; text-underline-offset: .4rem; }
-.menu { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: .25rem; padding: .35rem .7rem; font: inherit; }
+
+/* 窄版選單按鈕，邊框使用按鈕目前的文字顏色 */
+.menu {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  padding: .35rem .7rem;
+  font: inherit;
+}
+
+/* 為固定頁首預留空間，主要內容至少佔視窗高度的 75% */
 main { padding-top: 4.5rem; min-height: 75vh; }
-.hero { background: #193d40; color: white; padding: clamp(4rem, 9vw, 8rem) 0; position: relative; }
-.hero.photo { min-height: min(650px, 76svh); display: grid; align-content: center; background: linear-gradient(90deg, #102b30ed, #102b3050 70%, #102b3025), url(../images/harbor.jpg) center 52% / cover, #193d40; }
+
+/* 共用主視覺區，使用 clamp() 讓上下留白隨視窗寬度調整 */
+.hero {
+  background: #193d40;
+  color: white;
+  padding: clamp(4rem, 9vw, 8rem) 0;
+  position: relative;
+}
+
+/* 首頁主視覺使用港口照片，左深右淺的漸層讓文字更容易閱讀 */
+.hero.photo {
+  min-height: min(650px, 76svh);
+  display: grid;
+  align-content: center;
+  background: linear-gradient(90deg, #102b30ed, #102b3050 70%, #102b3025), url(../images/harbor.jpg) center 52% / cover, #193d40;
+}
+
+/* 主視覺 h1 及全站 h2、h3 使用 Georgia 襯線字體 */
 .hero h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; line-height: 1.09; }
-.hero h1 { font-size: clamp(2.8rem, 8vw, 7rem); max-width: 13ch; letter-spacing: -.05em; margin: 0 0 1.1rem; text-wrap: balance; }
-.hero p { font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 35ch; margin: 0 0 1.35rem; }
-.button { display: inline-block; padding: .65rem 1rem; border-radius: .25rem; background: var(--accent); color: var(--deep); font-weight: 700; text-decoration: none; }
+
+.hero h1 {
+  font-size: clamp(2.8rem, 8vw, 7rem);
+  max-width: 13ch;       /* 限制標題行寬，ch 以字型中數字 0 的寬度為基準 */
+  letter-spacing: -.05em;
+  margin: 0 0 1.1rem;
+  text-wrap: balance;    /* 標題換行時，讓各行長度較平均 */
+}
+.hero p {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  max-width: 35ch;
+  margin: 0 0 1.35rem;
+}
+
+/* 按鈕樣式，滑鼠指向時改用較淺的背景色 */
+.button {
+  display: inline-block;
+  padding: .65rem 1rem;
+  border-radius: .25rem;
+  background: var(--accent);
+  color: var(--deep);
+  font-weight: 700;
+  text-decoration: none;
+}
 .button:hover { background: #ffe0a6; }
-.caption { position: absolute; bottom: .45rem; right: .8rem; font-size: .71rem; padding: .12rem .45rem; border-radius: .2rem; background: var(--deep); }
+
+/* 主視覺內的說明文字可定位在右下角 */
+.caption {
+  position: absolute;
+  bottom: .45rem;
+  right: .8rem;
+  font-size: .71rem;
+  padding: .12rem .45rem;
+  border-radius: .2rem;
+  background: var(--deep);
+}
+
+/* 內容區塊的上下留白，相鄰的第二個區塊加上分隔線 */
 .section { padding-block: 3.2rem; }
 .section + .section { border-top: 1px solid var(--border); }
 h2 { font-size: clamp(2rem, 4vw, 3.3rem); margin: 0 0 1.4rem; }
 h3 { font-size: 1.7rem; margin: 0 0 .65rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 1rem; }
-.card { display: flex; flex-direction: column; padding: 1.4rem; background: #fffdf6; border: 1px solid var(--border); border-top: 3px solid #c47b3d; border-radius: .35rem; }
+
+/* 卡片以 Grid 排列，依可用寬度決定欄數，剩餘空間由各欄均分 */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 1rem;
+}
+
+/* 卡片內部以 Flexbox 由上往下排列 */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem;
+  background: #fffdf6;
+  border: 1px solid var(--border);
+  border-top: 3px solid #c47b3d;
+  border-radius: .35rem;
+}
 .card p, .card ol { margin: 0 0 .8rem; }
-.card li + li { margin-top: .5rem; }
+.card li + li { margin-top: .5rem; } /* 在相鄰的清單項目間加入間距 */
+
 .arrow { font-weight: 650; color: #235a54; text-underline-offset: .2rem; }
-.card .arrow { margin-top: auto; }
+.card .arrow { margin-top: auto; } /* 吸收剩餘空間，將連結推至卡片底部 */
+
+/* 雙欄版型，左欄至少 9rem，右欄分配較多空間 */
 .split { display: grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: 2rem; }
 .local { display: grid; align-content: start; gap: .6rem; }
+
+/* 各停靠點下方加上分隔線 */
 .stop { border-bottom: 1px solid var(--border); padding: 0 0 .6rem; margin: 0 0 1.2rem; }
+
+/* 跳到帶有 id 的錨點時，在上方留出空間以避開固定頁首 */
 [id] { scroll-margin-top: 5.4rem; }
+
+/* 頁尾連結分布於兩側，空間不足時自動換行 */
 footer { background: var(--deep); color: #fffaf0; padding: 1.3rem 0; }
 footer .wrap { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-between; }
+
+/* 視窗寬度為 1000px 以下時，主導覽改為頁首下方的雙欄選單 */
 @media (max-width: 1000px) {
   .header-inner { flex-wrap: wrap; position: relative; }
-  #primary { position: absolute; inset: 100% -1.5rem auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; background: var(--deep); padding: 0 1rem .7rem; max-height: 70vh; overflow: auto; }
+
+  #primary {
+    position: absolute;
+    inset: 100% -1.5rem auto; /* 從頁首內層底部開始，向左右各延伸 1.5rem */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    background: var(--deep);
+    padding: 0 1rem .7rem;
+    max-height: 70vh;
+    overflow: auto;          /* 選單超過高度上限時可捲動 */
+  }
   #primary a { padding: .6rem .5rem; white-space: normal; }
+
+  /* html 有 .js 時，選單在缺少 .open 的情況下隱藏 */
   .js #primary:not(.open) { display: none; }
+
+  /* html 沒有 .js 時，替預設顯示的導覽預留更多垂直空間 */
   html:not(.js) main { padding-top: 16rem; }
 }
+
+/* 視窗寬度為 520px 以下時，縮小側邊留白並將雙欄內容改為單欄 */
 @media (max-width: 520px) {
   .wrap, .header-inner { width: calc(100% - 2rem); }
   #primary { inset-inline: -1rem; }
@@ -61,12 +218,13 @@ footer .wrap { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space
   .hero.photo { min-height: 29rem; }
 }
 
+/* 頁內快速跳轉連結，空間不足時可換行 */
 .section-jump { display: flex; flex-wrap: wrap; gap: .65rem; padding-top: 1.5rem; }
 .section-jump a { border: 1px solid var(--border); border-radius: .25rem; padding: .3rem .65rem; text-decoration: none; }
 .section-jump a:hover { background: #fffdf6; text-decoration: underline; }
-.section-jump + .section { padding-top: 1.7rem; }
+.section-jump + .section { padding-top: 1.7rem; } /* 縮小緊接在導覽後方區塊的上方留白 */
 
-/* Topic-page heroes: shared overlay, with a different local image per page. */
+/* 各主題頁共用漸層、背景定位與高度設定，圖片由 --hero-image 指定 */
 .hero.history-hero,
 .hero.food-hero,
 .hero.attractions-hero,
@@ -79,34 +237,38 @@ footer .wrap { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space
   min-height: clamp(28rem, 42vw, 36rem);
   padding: 2rem 0;
   display: grid;
-  align-content: center;
+  align-content: center; /* 讓主視覺文字在垂直方向置中 */
 }
 
+/* 各主題頁的背景圖片，路徑以這份 CSS 檔案所在位置為起點 */
 .history-hero { --hero-image: url("../images/history-hero.jpg"); }
 .food-hero { --hero-image: url("../images/food-hero.jpg"); }
 .attractions-hero { --hero-image: url("../images/attractions-hero.jpg"); }
 .events-hero { --hero-image: url("../images/events-hero.jpg"); }
 .plan-hero { --hero-image: url("../images/plan-hero.png"); }
 
+/* 套用於 .history-cards 內各卡片的直屬圖片，顯示高度統一為 160px */
 .history-cards .card > img {
   display: block;
   width: 100%;
   height: 160px;
-  object-fit: cover;
-  object-position: center;
+  object-fit: cover;       /* 等比例填滿圖片框，超出的部分裁切 */
+  object-position: center; /* 裁切時以圖片中央對齊 */
 }
 
+/* 圖片後面緊接著 h3 時，在標題上方留 16px */
 .history-cards .card > img + h3 {
   margin-top: 16px;
 }
 
-
+/* 文章內的圖組最多寬 720px，整組水平置中 */
 article.section.wrap > figure {
-  width: min(100%, 500px);
+  width: min(100%, 720px);
   margin: 24px auto;
   text-align: center;
 }
 
+/* 圖組中的圖片使用 16:9 比例，並置中裁切 */
 article.section.wrap > figure > img {
   display: block;
   width: 100%;
@@ -115,20 +277,23 @@ article.section.wrap > figure > img {
   object-position: center;
 }
 
+/* 在圖片與圖片說明之間留出 8px */
 article.section.wrap > figure > figcaption {
   margin-top: 8px;
 }
 
-
+/* 首頁卡片連結預設沒有底線 */
 .history-cards > a.home-card {
   text-decoration: none;
 }
 
+/* 滑鼠指向卡片或卡片取得可見焦點時，只在標題加底線 */
 .history-cards > a.home-card:hover > h3,
 .history-cards > a.home-card:focus-visible > h3 {
   text-decoration: underline;
 }
 
+/* 首頁卡片使用五個等寬欄位 */
 .cards.home-cards {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
@@ -137,6 +302,7 @@ article.section.wrap > figure > figcaption {
   padding: 1rem;
 }
 
+/* 視窗寬度為 950px 以下時，維持五欄，每欄至少 175px，超出時可橫向捲動 */
 @media (max-width: 950px) {
   .cards.home-cards {
     grid-template-columns: repeat(5, minmax(175px, 1fr));

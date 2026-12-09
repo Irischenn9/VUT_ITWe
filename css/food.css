@@ -1,37 +1,52 @@
-/* Food cards */
+/* 美食分類卡片 */
 a.card.food-card {
-  display: block;
-  color: inherit;
-  text-decoration: none;
+  display: block;          /* 將連結設為區塊元素，讓整張卡片都可以點擊 */
+  color: inherit;          /* 沿用父元素的文字顏色 */
+  text-decoration: none;   /* 移除連結預設的底線 */
 }
 
+/* 滑鼠移到卡片上，或使用 Tab 鍵聚焦卡片時，維持卡片連結無底線 */
 a.card.food-card:hover,
 a.card.food-card:focus-visible {
   text-decoration: none;
 }
 
+/* 卡片被滑鼠指向或取得可見焦點時，只在 h3 標題加上底線 */
 .food-card:hover h3,
 .food-card:focus-visible h3 {
   text-decoration: underline;
 }
 
-/* Images */
+/* 共用圖片樣式：套用到卡片的直屬圖片，以及美食詳細頁的圖片 */
 .food-card > img,
+.food-detail-image {
+  display: block;          /* 以區塊元素顯示，消除行內圖片下方的基線空隙 */
+  width: 100%;             /* 填滿容器的可用寬度 */
+  aspect-ratio: 16 / 9;    /* 設定圖片框的寬高比為 16:9 */
+  object-fit: cover;       /* 等比例填滿圖片框，必要時裁切超出的部分 */
+}
 
+/* 在卡片圖片與下方標題之間留出 16px 的間距 */
 .food-card > img {
   margin-bottom: 16px;
 }
 
+/* 詳細頁圖片最大寬度為 720px，上下留白各 24px，左右置中 */
+.food-detail-image {
+  max-width: 720px;
+  margin: 24px auto;
+}
+
+/* 當兩個推薦區塊緊鄰時，在後一個區塊上方留出 24px */
 .food-recommendation + .food-recommendation {
   margin-top: 24px;
 }
 
+/* 詳細頁圖片的補充設定，保留前面設定的 16:9 比例與裁切方式 */
 .food-detail-image {
   display: block;
   width: 100%;
-  max-width: 500px;
-  height: auto;
+  max-width: 720px;
+  height: auto;            /* 高度自動計算，仍會依前面設定的寬高比配置 */
   margin: 24px auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
 }
