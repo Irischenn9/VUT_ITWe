@@ -1,18 +1,39 @@
 <!doctype html>
+<!-- 宣告使用 HTML5，頁面的主要語言為英文 -->
 <html lang="en">
 <head>
+  <!-- 使用 UTF-8 編碼，讓文字與特殊符號正常顯示 -->
   <meta charset="utf-8">
+
+  <!-- 讓網頁的可視區域配合裝置寬度，初始縮放比例為 1 -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 顯示在瀏覽器分頁上的標題 -->
   <title>From Takao to Kaohsiung | Kaohsiung Travel Guide</title>
+
+  <!-- 此頁位於 pages/history/，../../ 表示往上兩層回到網站根目錄 -->
   <link rel="stylesheet" href="../../css/style.css">
+
+  <!-- 載入選單程式，defer 讓程式等 HTML 解析完成後再執行 -->
   <script src="../../js/menu.js" defer></script>
 </head>
 <body>
+  <!-- 讓鍵盤使用者跳過導覽列，直接前往 id="main" 的主要內容 -->
   <a class="skip" href="#main">Skip to content</a>
+
+  <!-- 共用頁首，包含返回首頁的品牌連結、選單按鈕與主要導覽列 -->
   <header class="masthead">
     <div class="header-inner">
       <a class="brand" href="../../index.html">Explore <strong>Kaohsiung</strong></a>
+
+      <!--
+        窄版選單按鈕預設隱藏，由 menu.js 依視窗寬度決定是否顯示。
+        aria-controls 指向 id="primary" 的導覽列。
+        aria-expanded="false" 表示選單初始為收合狀態。
+      -->
       <button class="menu" type="button" aria-controls="primary" aria-expanded="false" hidden>Menu</button>
+
+      <!-- aria-label 為主要導覽區提供可供輔助技術辨識的名稱 -->
       <nav id="primary" aria-label="Main navigation">
         <a href="../../index.html">Home</a>
         <a href="../../history.html">History</a>
@@ -23,16 +44,23 @@
       </nav>
     </div>
   </header>
+
+  <!-- 歷史故事頁的主要內容，也是「Skip to content」的跳轉目標 -->
   <main id="main">
+    <!-- 主視覺區，包含頁面標題與高雄改名、設市的簡介 -->
     <section class="hero">
       <div class="wrap">
         <h1>From Takao to Kaohsiung</h1>
         <p>Takao was renamed Kaohsiung in 1920 and became a city in 1924.</p>
       </div>
     </section>
+
+    <!-- article 包住完整的歷史故事，使用 h2 區分各個主題 -->
     <article class="section wrap">
+      <!-- 返回歷史總覽，並跳到該頁 id="main" 的主要內容 -->
       <p><a class="arrow" href="../../history.html#main">← Back to History</a></p>
 
+      <!-- 介紹現代港口興建前的聚落與通商情況 -->
       <h2>Before the Modern Harbor</h2>
       <p>
         Before the broad streets and railway yards of Hamasen took shape, part
@@ -44,6 +72,7 @@
         waterfront.
       </p>
 
+      <!-- 說明日治時期如何透過疏浚與填海造陸擴建港口 -->
       <h2>Building a Port on a New Shoreline</h2>
       <p>
         During Japanese rule, harbor construction changed the shape of the
@@ -54,7 +83,12 @@
         Hamasen took shape on land that had once been covered by water.
       </p>
 
+      <!-- figure 將打狗港歷史照片與 figcaption 圖說組在一起 -->
       <figure>
+        <!--
+          alt 提供圖片的替代文字，loading="lazy" 讓瀏覽器延後載入圖片。
+          行內樣式將圖片寬度限制在容器範圍內，並讓高度自動計算。
+        -->
         <img
           src="../../images/takao-harbor-historical.jpg"
           alt="Historical view of Takao Harbor and the surrounding waterfront"
@@ -66,6 +100,7 @@
         </figcaption>
       </figure>
 
+      <!-- 說明鐵路、倉庫與碼頭如何銜接貨運，以及鐵路對哈瑪星街區的影響 -->
       <h2>Where Trains Met Ships</h2>
       <p>
         A shipment from inland Taiwan could travel by rail to Takao, wait in
@@ -82,6 +117,7 @@
         railway grounds into neighborhood streets and then reach the waterfront.
       </p>
 
+      <!-- 介紹 1920 年打狗改名為高雄，以及 1924 年高雄設市 -->
       <h2>From Takao to Kaohsiung</h2>
       <p>
         In 1920, the authorities reorganized Taiwan's administrative districts
@@ -92,6 +128,7 @@
         neighborhoods grew on the land around them.
       </p>
 
+      <!-- 提供從舊打狗驛走向駁二倉庫的步行建議 -->
       <h2>Walking Through Hamasen Today</h2>
       <p>
         Start at the former Takao Station and look at the tracks beside the
@@ -102,6 +139,7 @@
         where much of the neighborhood's everyday life took place.
       </p>
 
+      <!-- 舊打狗驛與鐵道園區的現況照片及圖說 -->
       <figure>
         <img
           src="../../images/old-takao-station.webp"
@@ -115,6 +153,8 @@
       </figure>
     </article>
   </main>
+
+  <!-- 共用頁尾，可返回首頁或直接跳到行程規劃頁的旅客服務區塊 -->
   <footer>
     <div class="wrap">
       <a class="brand" href="../../index.html">Explore <strong>Kaohsiung</strong></a>

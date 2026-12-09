@@ -1,20 +1,40 @@
 <!doctype html>
+<!-- 宣告使用 HTML5，頁面的主要語言為英文 -->
 <html lang="en">
 <head>
+  <!-- 使用 UTF-8 編碼，讓文字與特殊符號正常顯示 -->
   <meta charset="utf-8">
+
+  <!-- 讓網頁的可視區域配合裝置寬度，初始縮放比例為 1 -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 顯示在瀏覽器分頁上的標題 -->
   <title>Takao Opens to Trade | Kaohsiung Travel Guide</title>
+
+  <!-- 此頁位於 pages/history/，../../ 表示往上兩層回到網站根目錄 -->
   <link rel="stylesheet" href="../../css/style.css">
+
+  <!-- 載入選單程式，defer 讓程式等 HTML 解析完成後再執行 -->
   <script src="../../js/menu.js" defer></script>
 </head>
 <body>
+  <!-- 讓鍵盤使用者跳過導覽列，直接前往 id="main" 的主要內容 -->
   <a class="skip" href="#main">Skip to content</a>
 
+  <!-- 共用頁首，包含返回首頁的品牌連結、選單按鈕與主要導覽列 -->
   <header class="masthead">
     <div class="header-inner">
       <a class="brand" href="../../index.html">Explore <strong>Kaohsiung</strong></a>
+
+      <!--
+        窄版選單按鈕預設隱藏，由 menu.js 依視窗寬度決定是否顯示。
+        aria-controls 指向 id="primary" 的導覽列。
+        aria-expanded="false" 表示選單初始為收合狀態。
+      -->
       <button class="menu" type="button" aria-controls="primary"
               aria-expanded="false" hidden>Menu</button>
+
+      <!-- aria-label 為主要導覽區提供可供輔助技術辨識的名稱 -->
       <nav id="primary" aria-label="Main navigation">
         <a href="../../index.html">Home</a>
         <a href="../../history.html">History</a>
@@ -26,7 +46,9 @@
     </div>
   </header>
 
+  <!-- 歷史故事頁的主要內容，也是「Skip to content」的跳轉目標 -->
   <main id="main">
+    <!-- 主視覺區，包含打狗開港通商的標題與簡介 -->
     <section class="hero">
       <div class="wrap">
         <h1>Takao Opens to Trade</h1>
@@ -34,9 +56,12 @@
       </div>
     </section>
 
+    <!-- article 包住完整的歷史故事，使用 h2 區分各個主題 -->
     <article class="section wrap">
+      <!-- 返回歷史總覽，並跳到該頁 id="main" 的主要內容 -->
       <p><a class="arrow" href="../../history.html#main">← Back to History</a></p>
 
+      <!-- 介紹旗津與高雄本島之間的狹窄水道，以及打狗港在南臺灣貿易中的角色 -->
       <h2>A Harbor Behind a Narrow Entrance</h2>
       <p>
         In the mid-nineteenth century, Kaohsiung was known as Takao.
@@ -54,7 +79,12 @@
         between southern Taiwan and overseas markets.
       </p>
 
+      <!-- figure 將港口入口的照片與 figcaption 圖說組在一起 -->
       <figure>
+        <!--
+          alt 提供替代文字，loading="lazy" 讓瀏覽器延後載入圖片。
+          行內樣式將圖片的最大寬度限制在容器寬度內，並讓高度自動計算。
+        -->
         <img
           src="../../images/takao-harbor-entrance.jpg"
           alt="The harbor entrance between Cijin and the Kaohsiung mainland"
@@ -66,6 +96,7 @@
         </figcaption>
       </figure>
 
+      <!-- 說明打狗成為安平外港後，旗後海關與港邊商業活動的發展 -->
       <h2>Trade Brings New Activity to the Waterfront</h2>
       <p>
         In 1863, the Qing government issued rules allowing Takao to serve
@@ -83,6 +114,7 @@
         on both sides of the channel were closely connected to this trade.
       </p>
 
+      <!-- 介紹西子灣附近的英國領事館辦公室與山坡上的領事官邸 -->
       <h2>The British Consulate Above the Harbor</h2>
       <p>
         Britain established a consulate in Takao during this period.
@@ -93,6 +125,7 @@
         took from the open sea into the port.
       </p>
 
+      <!-- 打狗英國領事官邸的照片與圖說 -->
       <figure>
         <img
           src="../../images/takao-british-consulate.jpg"
@@ -105,6 +138,7 @@
         </figcaption>
       </figure>
 
+      <!-- 建議先從領事館俯瞰港口，再搭乘鼓山至旗津的渡輪觀察兩岸 -->
       <h2>Seeing Both Sides of the Old Port</h2>
       <p>
         Start at the former British Consulate for a view from the
@@ -116,6 +150,7 @@
     </article>
   </main>
 
+  <!-- 共用頁尾，可返回首頁或直接跳到行程規劃頁的旅客服務區塊 -->
   <footer>
     <div class="wrap">
       <a class="brand" href="../../index.html">Explore <strong>Kaohsiung</strong></a>
