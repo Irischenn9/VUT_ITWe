@@ -1,21 +1,42 @@
 <!doctype html>
+<!-- 使用 HTML5，並將頁面的主要語言設為英文 -->
 <html lang="en">
 <head>
+  <!-- 使用 UTF-8 編碼，讓瀏覽器正確顯示各種語言的文字 -->
   <meta charset="utf-8">
+
+  <!-- 讓網頁寬度符合裝置螢幕，初始縮放比例為 1 -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 瀏覽器分頁上顯示的標題 -->
   <title>What to Eat in Kaohsiung | Kaohsiung Travel Guide</title>
+
+  <!-- 先載入全站共用樣式，再載入美食頁專用樣式 -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/food.css">
+
+  <!-- 載入選單程式，defer 讓程式等 HTML 解析完成後再執行 -->
   <script src="js/menu.js" defer></script>
 </head>
 <body>
+  <!-- 讓鍵盤使用者跳過導覽列，直接前往 id="main" 的主要內容 -->
   <a class="skip" href="#main">Skip to content</a>
 
+  <!-- 共用頁首，包含品牌連結、選單按鈕和主導覽列 -->
   <header class="masthead">
     <div class="header-inner">
+      <!-- 點擊網站名稱可返回首頁 -->
       <a class="brand" href="index.html">Explore <strong>Kaohsiung</strong></a>
+
+      <!--
+        手機版選單按鈕，初始以 hidden 隱藏。
+        aria-controls="primary" 指向按鈕控制的導覽列。
+        aria-expanded="false" 表示選單初始為收合狀態。
+      -->
       <button class="menu" type="button" aria-controls="primary"
               aria-expanded="false" hidden>Menu</button>
+
+      <!-- aria-label 為導覽區提供名稱，aria-current="page" 標示目前所在的美食頁 -->
       <nav id="primary" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="history.html">History</a>
@@ -27,8 +48,11 @@
     </div>
   </header>
 
+  <!-- 美食頁的主要內容，也是「Skip to content」的跳轉目標 -->
   <main id="main">
+    <!-- 美食頁的主視覺區，包含頁面主標題與簡介 -->
     <section class="hero food-hero">
+      <!-- wrap 用來限制內容寬度並水平置中 -->
       <div class="wrap">
         <h1>What to Eat in Kaohsiung</h1>
         <p>
@@ -38,28 +62,37 @@
       </div>
     </section>
 
+    <!-- 美食分類區，提供四個分類子頁的入口 -->
     <section class="section wrap">
       <h2>Explore by Category</h2>
 
+      <!--
+        每張卡片都是一個連結，可點擊整張卡片進入對應的子頁。
+        圖片用於裝飾，alt="" 讓螢幕閱讀器略過圖片並讀取卡片文字。
+      -->
       <nav class="cards history-cards" aria-label="Food categories">
+        <!-- 在地小吃 -->
         <a class="card food-card" href="pages/food/food-local-eats.html">
           <img src="images/duck-rice.jpg" alt="">
           <h3>Local Eats</h3>
           <p>Explore Yancheng snacks and a southern Taiwanese fast-food favorite.</p>
         </a>
 
+        <!-- 海鮮 -->
         <a class="card food-card" href="pages/food/food-seafood.html">
           <img src="images/kaohsiung-oysters.jpg" alt="">
           <h3>Seafood</h3>
           <p>Take the ferry to Cijin for seafood and street snacks.</p>
         </a>
 
+        <!-- 夜市 -->
         <a class="card food-card" href="pages/food/food-night-markets.html">
           <img src="images/ruifeng-night-market.jpg" alt="">
           <h3>Night Markets</h3>
           <p>Explore three night markets for drinks, skewers, and braised snacks.</p>
         </a>
 
+        <!-- 甜點與飲料，&amp; 在網頁上會顯示為 & -->
         <a class="card food-card" href="pages/food/food-desserts.html">
           <img src="images/shaved-ice.jpg" alt="">
           <h3>Desserts &amp; Drinks</h3>
@@ -69,9 +102,12 @@
     </section>
   </main>
 
+  <!-- 共用頁尾，提供返回首頁與前往旅客服務的連結 -->
   <footer>
     <div class="wrap">
       <a class="brand" href="index.html">Explore <strong>Kaohsiung</strong></a>
+
+      <!-- 開啟行程規劃頁，並直接跳到 id="visitor-services" 的區塊 -->
       <a href="plan.html#visitor-services">Visitor Services</a>
     </div>
   </footer>

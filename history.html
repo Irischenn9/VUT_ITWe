@@ -1,18 +1,40 @@
 <!doctype html>
+<!-- 宣告使用 HTML5，並將頁面的主要語言設為英文 -->
 <html lang="en">
 <head>
+  <!-- 使用 UTF-8 編碼，讓瀏覽器正確顯示文字與符號 -->
   <meta charset="utf-8">
+
+  <!-- 讓網頁的可視區域寬度符合裝置寬度，初始縮放比例為 1 -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 顯示在瀏覽器分頁上的標題 -->
   <title>From Takao to Kaohsiung | Kaohsiung Travel Guide</title>
+
+  <!-- 載入全站共用的 CSS 樣式表 -->
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- 載入選單程式，defer 讓程式等 HTML 解析完成後再執行 -->
   <script src="js/menu.js" defer></script>
 </head>
 <body>
+  <!-- 讓鍵盤使用者跳過導覽列，直接前往 id="main" 的主要內容 -->
   <a class="skip" href="#main">Skip to content</a>
+
+  <!-- 共用頁首，包含品牌連結、選單按鈕與主要導覽列 -->
   <header class="masthead">
     <div class="header-inner">
+      <!-- 點擊網站名稱可返回首頁 -->
       <a class="brand" href="index.html">Explore <strong>Kaohsiung</strong></a>
+
+      <!--
+        手機版選單按鈕，初始以 hidden 隱藏。
+        aria-controls 指向按鈕控制的導覽列 id="primary"。
+        aria-expanded="false" 表示按鈕所控制的選單目前為收合狀態。
+      -->
       <button class="menu" type="button" aria-controls="primary" aria-expanded="false" hidden>Menu</button>
+
+      <!-- aria-label 為導覽區提供名稱，aria-current="page" 標示目前所在的歷史頁 -->
       <nav id="primary" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="history.html" aria-current="page">History</a>
@@ -23,34 +45,54 @@
       </nav>
     </div>
   </header>
+
+  <!-- 歷史頁的主要內容，也是「Skip to content」的跳轉目標 -->
   <main id="main">
+    <!-- 歷史頁的主視覺區，包含頁面主標題與簡介 -->
     <section class="hero history-hero">
+      <!-- wrap 用來限制內容寬度並水平置中 -->
       <div class="wrap">
         <h1>From Takao to Kaohsiung</h1>
         <p>Follow the city’s history from the harbor to the warehouse arts district.</p>
       </div>
     </section>
+
+    <!-- 歷史卡片區，依時間順序介紹高雄的發展 -->
     <section class="section wrap">
       <h2>A City Shaped by Its Port</h2>
+
+      <!--
+        每個 article 介紹一個歷史主題，並附上前往詳細故事的連結。
+        alt 提供圖片的文字描述，loading="lazy" 讓瀏覽器延後載入圖片。
+        aria-label 讓螢幕閱讀器能區分各張卡片的「Read the story」連結。
+        aria-hidden="true" 讓螢幕閱讀器略過裝飾用的箭頭。
+      -->
       <div class="cards history-cards">
+        <!-- 打狗開港通商 -->
         <article class="card">
           <img src="images/takao-british-consulate.jpg" alt="The former British Consulate overlooking Kaohsiung Harbor" loading="lazy">
           <h3>Takao Opens to Trade</h3>
           <p>In the mid-1800s, Takao opened to international trade.</p>
           <a class="arrow" href="pages/history/history-takao.html" aria-label="Read the story: Takao Opens to Trade">Read the story <span aria-hidden="true">→</span></a>
         </article>
+
+        <!-- 打狗改名為高雄與高雄設市 -->
         <article class="card">
           <img src="images/old-takao-station.webp" alt="Railway tracks at the former Takao Station in Hamasen" loading="lazy">
           <h3>From Takao to Kaohsiung</h3>
           <p>Takao was renamed Kaohsiung in 1920 and became a city in 1924.</p>
           <a class="arrow" href="pages/history/history-hamasen.html" aria-label="Read the story: From Takao to Kaohsiung">Read the story <span aria-hidden="true">→</span></a>
         </article>
+
+        <!-- 二戰後高雄發展成工業與出口重鎮 -->
         <article class="card">
           <img src="images/kaohsiung-container-terminal.jpg" alt="Cranes and shipping containers at the Port of Kaohsiung" loading="lazy">
           <h3>The Rise of an Industrial Port</h3>
           <p>After World War II, Kaohsiung became a major center for industry and exports.</p>
           <a class="arrow" href="pages/history/history-industrial-port.html" aria-label="Read the story: The Rise of an Industrial Port">Read the story <span aria-hidden="true">→</span></a>
         </article>
+
+        <!-- 港口倉庫轉型為駁二藝術特區的展覽空間 -->
         <article class="card">
           <img src="images/pier2-warehouses.jpg" alt="Former harbor warehouses at the Pier-2 Art Center" loading="lazy">
           <h3>From Warehouses to Art Spaces</h3>
@@ -60,9 +102,13 @@
       </div>
     </section>
   </main>
+
+  <!-- 共用頁尾，提供返回首頁與前往旅客服務的連結 -->
   <footer>
     <div class="wrap">
       <a class="brand" href="index.html">Explore <strong>Kaohsiung</strong></a>
+
+      <!-- 開啟行程規劃頁並跳到 id="visitor-services" 的區塊 -->
       <a href="plan.html#visitor-services">Visitor Services</a>
     </div>
   </footer>
