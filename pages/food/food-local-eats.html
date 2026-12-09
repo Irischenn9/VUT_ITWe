@@ -1,19 +1,40 @@
 <!doctype html>
+<!-- 宣告使用 HTML5，頁面的主要語言為英文 -->
 <html lang="en">
 <head>
+  <!-- 使用 UTF-8 編碼，讓中文店名與特殊符號正常顯示 -->
   <meta charset="utf-8">
+
+  <!-- 讓網頁的可視區域配合裝置寬度，初始縮放比例為 1 -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 顯示在瀏覽器分頁上的標題 -->
   <title>Local Eats | Kaohsiung Travel Guide</title>
+
+  <!-- 此頁位於 pages/food/，../../ 表示往上兩層回到網站根目錄 -->
   <link rel="stylesheet" href="../../css/food.css">
   <link rel="stylesheet" href="../../css/style.css">
+
+  <!-- 載入選單程式，defer 讓它等 HTML 解析完成後再執行 -->
   <script src="../../js/menu.js" defer></script>
 </head>
 <body>
+  <!-- 讓鍵盤使用者跳過導覽列，直接前往 id="main" 的主要內容 -->
   <a class="skip" href="#main">Skip to content</a>
+
+  <!-- 共用頁首，包含品牌連結、選單按鈕與主要導覽列 -->
   <header class="masthead">
     <div class="header-inner">
       <a class="brand" href="../../index.html">Explore <strong>Kaohsiung</strong></a>
+
+      <!--
+        窄版選單按鈕預設隱藏，由 menu.js 依視窗寬度決定是否顯示。
+        aria-controls 指向 id="primary" 的導覽列。
+        aria-expanded="false" 表示選單初始為收合狀態。
+      -->
       <button class="menu" type="button" aria-controls="primary" aria-expanded="false" hidden>Menu</button>
+
+      <!-- aria-current="true" 標示此子頁目前所屬的 Food 導覽項目 -->
       <nav id="primary" aria-label="Main navigation">
         <a href="../../index.html">Home</a>
         <a href="../../history.html">History</a>
@@ -24,18 +45,26 @@
       </nav>
     </div>
   </header>
+
+  <!-- 在地小吃頁的主要內容，也是「Skip to content」的跳轉目標 -->
   <main id="main">
+    <!-- 主視覺區，包含頁面標題與三種在地小吃的簡介 -->
     <section class="hero">
       <div class="wrap">
         <h1>Local Eats</h1>
         <p>Try smoked duck rice, tube-steamed sticky rice, and a southern Taiwanese fast-food favorite.</p>
       </div>
     </section>
+
+    <!-- 店家推薦區，頂端提供返回美食總覽的連結 -->
     <section class="section wrap food-detail">
       <p><a class="arrow" href="../../food.html">← Back to Food</a></p>
 
+      <!-- 每個 article 介紹一家店。第一家是鹽埕的鴨肉珍 -->
       <article class="food-recommendation">
         <h2>Duck Rice at Ya Rou Zhen</h2>
+
+        <!-- alt 提供替代文字，loading="lazy" 讓瀏覽器延後載入圖片 -->
         <img class="food-detail-image"
             src="../../images/duck-rice.jpg"
             alt="Sliced smoked duck served over rice"
@@ -50,6 +79,8 @@
           A bowl of duck rice makes an easy lunch for one. If you’re eating with
           friends, order a plate of sliced duck to share before heading to Pier-2.
         </p>
+
+        <!-- 在 Google 地圖搜尋店名與地址，&amp; 是網址參數分隔符號 & 的 HTML 寫法 -->
         <p>
           <a class="arrow"
             href="https://www.google.com/maps/search/?api=1&amp;query=鴨肉珍+高雄市鹽埕區五福四路258號">
@@ -58,6 +89,7 @@
         </p>
       </article>
 
+      <!-- 北港蔡三代筒仔米糕，介紹筒仔米糕的做法與搭配 -->
       <article class="food-recommendation">
         <h2>Tube-Steamed Sticky Rice at Beigang Tsai</h2>
 
@@ -66,6 +98,7 @@
             alt="A serving of savory tube-steamed sticky rice"
             loading="lazy">
 
+        <!-- 使用 em 強調「筒仔米糕」的羅馬拼音 -->
         <p>
           Beigang Tsai is a stop for <em>tong zai mi gao</em> (筒仔米糕) in
           Kaohsiung’s Yancheng District. The dish gets its name from the small
@@ -87,6 +120,7 @@
         </p>
       </article>
 
+      <!-- 丹丹漢堡西子灣店，介紹炸雞與麵線羹的搭配 -->
       <article class="food-recommendation">
         <h2>Dan Dan Hamburger in Sizihwan</h2>
         <img class="food-detail-image"
@@ -112,6 +146,8 @@
       </article>
     </section>
   </main>
+
+  <!-- 共用頁尾，可返回首頁或直接跳到行程規劃頁的旅客服務區塊 -->
   <footer>
     <div class="wrap">
       <a class="brand" href="../../index.html">Explore <strong>Kaohsiung</strong></a>

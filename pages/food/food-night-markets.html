@@ -1,19 +1,39 @@
 <!doctype html>
+<!-- 宣告使用 HTML5，頁面的主要語言為英文 -->
 <html lang="en">
 <head>
+  <!-- 使用 UTF-8 編碼，讓中文夜市名稱與特殊符號正常顯示 -->
   <meta charset="utf-8">
+
+  <!-- 讓網頁的可視區域配合裝置寬度，初始縮放比例為 1 -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 瀏覽器分頁上顯示的標題 -->
   <title>Night Markets | Kaohsiung Travel Guide</title>
+
+  <!-- 此頁位於 pages/food/，../../ 表示往上兩層回到網站根目錄 -->
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/food.css">
+
+  <!-- 載入選單程式，defer 讓程式等 HTML 解析完成後再執行 -->
   <script src="../../js/menu.js" defer></script>
 </head>
 <body>
+  <!-- 讓鍵盤使用者跳過導覽列，直接前往 id="main" 的主要內容 -->
   <a class="skip" href="#main">Skip to content</a>
+
+  <!-- 共用頁首，包含品牌連結、選單按鈕與主要導覽列 -->
   <header class="masthead">
     <div class="header-inner">
       <a class="brand" href="../../index.html">Explore <strong>Kaohsiung</strong></a>
+
+      <!--
+        窄版選單按鈕預設隱藏，由 menu.js 依視窗寬度決定是否顯示。
+        aria-controls 指向按鈕控制的導覽列，aria-expanded 表示選單的展開狀態。
+      -->
       <button class="menu" type="button" aria-controls="primary" aria-expanded="false" hidden>Menu</button>
+
+      <!-- aria-current="true" 標示夜市子頁所屬的 Food 導覽項目 -->
       <nav id="primary" aria-label="Main navigation">
         <a href="../../index.html">Home</a>
         <a href="../../history.html">History</a>
@@ -24,99 +44,112 @@
       </nav>
     </div>
   </header>
- <main id="main">
-  <section class="hero">
-    <div class="wrap">
-      <h1>Night Markets</h1>
-      <p>Find papaya milk, grilled skewers, and braised snacks at three Kaohsiung night markets.</p>
-    </div>
-  </section>
 
-  <section class="section wrap food-detail">
-    <p><a class="arrow" href="../../food.html">← Back to Food</a></p>
+  <!-- 夜市頁的主要內容，也是「Skip to content」的跳轉目標 -->
+  <main id="main">
+    <!-- 主視覺區，包含頁面標題與夜市小吃簡介 -->
+    <section class="hero">
+      <div class="wrap">
+        <h1>Night Markets</h1>
+        <p>Find papaya milk, grilled skewers, and braised snacks at three Kaohsiung night markets.</p>
+      </div>
+    </section>
 
-    <article class="food-recommendation">
-      <h2>Liuhe Night Market</h2>
-      <img class="food-detail-image"
-           src="../../images/liuhe-night-market.jpg"
-           alt="Food stalls at Liuhe Night Market"
-           loading="lazy">
+    <!-- 夜市推薦區，頂端提供返回美食總覽的連結 -->
+    <section class="section wrap food-detail">
+      <p><a class="arrow" href="../../food.html">← Back to Food</a></p>
 
-      <p>
-        Start your visit with a cup of papaya milk. The drink blends
-        ripe papaya with milk and is served cold, so it’s easy to sip
-        as you look around the market. If you’re hungry, pick up a
-        grilled snack or sit down for a plate of seafood.
-      </p>
-      <p>
-        If you’re heading out with friends, try ordering one or two
-        dishes at a time and sharing them as you walk. That leaves
-        room for another stop if something catches your eye.
-      </p>
+      <!-- 每個 article 介紹一座夜市。第一座是六合夜市，推薦木瓜牛奶與烤物 -->
+      <article class="food-recommendation">
+        <h2>Liuhe Night Market</h2>
 
-      <p>
-        <a class="arrow"
-           href="https://www.google.com/maps/search/?api=1&amp;query=六合夜市+高雄">
-          View Liuhe Night Market on Google Maps →
-        </a>
-      </p>
-    </article>
+        <!-- alt 提供圖片的替代文字，loading="lazy" 讓瀏覽器延後載入圖片 -->
+        <img class="food-detail-image"
+             src="../../images/liuhe-night-market.jpg"
+             alt="Food stalls at Liuhe Night Market"
+             loading="lazy">
 
-    <article class="food-recommendation">
-      <h2>Ruifeng Night Market</h2>
-      <img class="food-detail-image"
-           src="../../images/ruifeng-night-market.jpg"
-           alt="Rows of food stalls at Ruifeng Night Market"
-           loading="lazy">
+        <p>
+          Start your visit with a cup of papaya milk. The drink blends
+          ripe papaya with milk and is served cold, so it’s easy to sip
+          as you look around the market. If you’re hungry, pick up a
+          grilled snack or sit down for a plate of seafood.
+        </p>
+        <p>
+          If you’re heading out with friends, try ordering one or two
+          dishes at a time and sharing them as you walk. That leaves
+          room for another stop if something catches your eye.
+        </p>
 
-      <p>
-        Ruifeng is a good stop if you’d like to make dinner out of
-        several small dishes. Start with grilled skewers, then look for
-        something crisp, such as fried chicken or sweet potato fries.
-        If you’re sharing, you can get a few different skewers in one order.
-      </p>
-      <p>
-        Take a look down the aisles before deciding what to order.
-        Some snacks are easier to carry around, while a hot plate of
-        food is easier to enjoy if the stall has seating.
-      </p>
+        <!-- 在 Google 地圖搜尋夜市名稱，&amp; 是網址參數分隔符號 & 的 HTML 寫法 -->
+        <p>
+          <a class="arrow"
+             href="https://www.google.com/maps/search/?api=1&amp;query=六合夜市+高雄">
+            View Liuhe Night Market on Google Maps →
+          </a>
+        </p>
+      </article>
 
-      <p>
-        <a class="arrow"
-           href="https://www.google.com/maps/search/?api=1&amp;query=瑞豐夜市+高雄">
-          View Ruifeng Night Market on Google Maps →
-        </a>
-      </p>
-    </article>
+      <!-- 瑞豐夜市，介紹烤串、炸雞與地瓜薯條等小吃 -->
+      <article class="food-recommendation">
+        <h2>Ruifeng Night Market</h2>
+        <img class="food-detail-image"
+             src="../../images/ruifeng-night-market.jpg"
+             alt="Rows of food stalls at Ruifeng Night Market"
+             loading="lazy">
 
-    <article class="food-recommendation">
-      <h2>Qingnian Night Market</h2>
-      <img class="food-detail-image"
-           src="../../images/qingnian-night-market.jpg"
-           alt="Food stalls at Qingnian Night Market"
-           loading="lazy">
+        <p>
+          Ruifeng is a good stop if you’d like to make dinner out of
+          several small dishes. Start with grilled skewers, then look for
+          something crisp, such as fried chicken or sweet potato fries.
+          If you’re sharing, you can get a few different skewers in one order.
+        </p>
+        <p>
+          Take a look down the aisles before deciding what to order.
+          Some snacks are easier to carry around, while a hot plate of
+          food is easier to enjoy if the stall has seating.
+        </p>
 
-      <p>
-        At Qingnian, look for <em>lu wei</em> (滷味), a selection of
-        snacks flavored with a savory braising sauce. At many stalls,
-        you can choose your own mix of tofu, seaweed, vegetables, and
-        other ingredients from the display.
-      </p>
-      <p>
-        Try a mix of firm tofu and something crunchy or chewy for
-        different textures in one order. If you prefer a milder flavor,
-        you can ask for no chili when ordering.
-      </p>
+        <p>
+          <a class="arrow"
+             href="https://www.google.com/maps/search/?api=1&amp;query=瑞豐夜市+高雄">
+            View Ruifeng Night Market on Google Maps →
+          </a>
+        </p>
+      </article>
 
-      <p>
-        <a class="arrow"
-           href="https://www.google.com/maps/search/?api=1&amp;query=青年夜市+高雄">
-          View Qingnian Night Market on Google Maps →
-        </a>
-      </p>
-    </article>
-  </section>
-</main>
+      <!-- 青年夜市，介紹滷味及可自行搭配的食材 -->
+      <article class="food-recommendation">
+        <h2>Qingnian Night Market</h2>
+        <img class="food-detail-image"
+             src="../../images/qingnian-night-market.jpg"
+             alt="Food stalls at Qingnian Night Market"
+             loading="lazy">
+
+        <!-- 使用 em 標記「滷味」的羅馬拼音，瀏覽器通常會以斜體顯示 -->
+        <p>
+          At Qingnian, look for <em>lu wei</em> (滷味), a selection of
+          snacks flavored with a savory braising sauce. At many stalls,
+          you can choose your own mix of tofu, seaweed, vegetables, and
+          other ingredients from the display.
+        </p>
+        <p>
+          Try a mix of firm tofu and something crunchy or chewy for
+          different textures in one order. If you prefer a milder flavor,
+          you can ask for no chili when ordering.
+        </p>
+
+        <p>
+          <a class="arrow"
+             href="https://www.google.com/maps/search/?api=1&amp;query=青年夜市+高雄">
+            View Qingnian Night Market on Google Maps →
+          </a>
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <!-- 共用頁尾，可返回首頁或直接跳到行程規劃頁的旅客服務區塊 -->
   <footer>
     <div class="wrap">
       <a class="brand" href="../../index.html">Explore <strong>Kaohsiung</strong></a>

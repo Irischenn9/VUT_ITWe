@@ -1,19 +1,40 @@
 <!doctype html>
+<!-- 使用 HTML5，頁面的主要語言為英文 -->
 <html lang="en">
 <head>
+  <!-- 使用 UTF-8 編碼，讓中文店名與特殊符號正常顯示 -->
   <meta charset="utf-8">
+
+  <!-- 讓頁面配合裝置寬度顯示，初始縮放比例為 1 -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 瀏覽器分頁標題，&amp; 會顯示為 & -->
   <title>Desserts &amp; Drinks | Kaohsiung Travel Guide</title>
+
+  <!-- 此頁位於 pages/food/，../../ 表示往上兩層回到網站根目錄 -->
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/food.css">
+
+  <!-- 載入選單程式，等 HTML 解析完成後再執行 -->
   <script src="../../js/menu.js" defer></script>
 </head>
 <body>
+  <!-- 讓鍵盤使用者跳過導覽列，直接前往主要內容 -->
   <a class="skip" href="#main">Skip to content</a>
+
+  <!-- 全站共用頁首，包含品牌連結、選單按鈕與主要導覽列 -->
   <header class="masthead">
     <div class="header-inner">
       <a class="brand" href="../../index.html">Explore <strong>Kaohsiung</strong></a>
+
+      <!--
+        窄版選單按鈕預設隱藏，由 menu.js 依視窗寬度決定是否顯示。
+        aria-controls 指向 id="primary" 的導覽列。
+        aria-expanded="false" 表示選單初始為收合狀態。
+      -->
       <button class="menu" type="button" aria-controls="primary" aria-expanded="false" hidden>Menu</button>
+
+      <!-- 此頁屬於美食分類，使用 aria-current="true" 標示目前所屬導覽項目 -->
       <nav id="primary" aria-label="Main navigation">
         <a href="../../index.html">Home</a>
         <a href="../../history.html">History</a>
@@ -24,99 +45,113 @@
       </nav>
     </div>
   </header>
-<main id="main">
-  <section class="hero">
-    <div class="wrap">
-      <h1>Desserts &amp; Drinks</h1>
-      <p>Share a bowl of fruit shaved ice by the ferry pier, or stop for mochi and milk tea in Yancheng.</p>
-    </div>
-  </section>
 
-  <section class="section wrap food-detail">
-    <p><a class="arrow" href="../../food.html">← Back to Food</a></p>
+  <!-- 甜點與飲料頁的主要內容，也是跳轉連結的目標 -->
+  <main id="main">
+    <!-- 主視覺區，包含頁面標題與導讀 -->
+    <section class="hero">
+      <div class="wrap">
+        <h1>Desserts &amp; Drinks</h1>
+        <p>Share a bowl of fruit shaved ice by the ferry pier, or stop for mochi and milk tea in Yancheng.</p>
+      </div>
+    </section>
 
-    <article class="food-recommendation">
-      <h2>Fruit Shaved Ice at Hai Zhi Bing</h2>
-      <img class="food-detail-image"
-           src="../../images/shaved-ice.jpg"
-           alt="A bowl of shaved ice topped with fruit"
-           loading="lazy">
+    <!-- 店家推薦區，提供返回美食分類總覽的連結 -->
+    <section class="section wrap food-detail">
+      <p><a class="arrow" href="../../food.html">← Back to Food</a></p>
 
-      <p>
-        Hai Zhi Bing is a shaved ice shop near the Gushan Ferry Pier.
-        Order a bowl topped with fruit after a walk around the harbor
-        or when you get back from Cijin. The fruit adds sweetness as
-        the ice melts, and condensed milk gives it a creamier taste
-        if you choose to add it.
-      </p>
-      <p>
-        If you’re visiting with friends, start with one bowl to share.
-        Ask what fruit is available and choose your toppings from there.
-      </p>
+      <!-- 每個 article 介紹一家店，包含圖片、推薦品項與地圖連結 -->
+      <article class="food-recommendation">
+        <h2>Fruit Shaved Ice at Hai Zhi Bing</h2>
 
-      <p>
-        <a class="arrow"
-           href="https://www.google.com/maps/search/?api=1&amp;query=渡船頭海之冰+高雄">
-          View Hai Zhi Bing on Google Maps →
-        </a>
-      </p>
-    </article>
+        <!-- alt 提供圖片描述，loading="lazy" 讓瀏覽器延後載入圖片 -->
+        <img class="food-detail-image"
+             src="../../images/shaved-ice.jpg"
+             alt="A bowl of shaved ice topped with fruit"
+             loading="lazy">
 
-    <article class="food-recommendation">
-      <h2>Cream Puffs at Cai Xin</h2>
-      <img class="food-detail-image"
-          src="../../images/cai-xin-cream-puffs.jpg"
-          alt="Cream puffs with crisp pastry shells"
-          loading="lazy">
+        <p>
+          Hai Zhi Bing is a shaved ice shop near the Gushan Ferry Pier.
+          Order a bowl topped with fruit after a walk around the harbor
+          or when you get back from Cijin. The fruit adds sweetness as
+          the ice melts, and condensed milk gives it a creamier taste
+          if you choose to add it.
+        </p>
+        <p>
+          If you’re visiting with friends, start with one bowl to share.
+          Ask what fruit is available and choose your toppings from there.
+        </p>
 
-      <p>
-        Start with Golden Sugar Original (金糖原味), Cai Xin’s signature
-        cream puff. The crisp pastry shell is filled to order with a smooth
-        soy milk cream, so each bite starts with a crunch and finishes with
-        a mild soy milk flavor.
-      </p>
-      <p>
-        The other fillings rotate, which makes the day’s menu part of the
-        fun. Try the signature puff first, then pick a seasonal flavor from
-        the counter if you’d like to share a second one.
-      </p>
+        <!-- 開啟 Google 地圖並搜尋店名，&amp; 用來分隔網址參數 -->
+        <p>
+          <a class="arrow"
+             href="https://www.google.com/maps/search/?api=1&amp;query=渡船頭海之冰+高雄">
+            View Hai Zhi Bing on Google Maps →
+          </a>
+        </p>
+      </article>
 
-      <p>
-        <a class="arrow"
-          href="https://www.google.com/maps/search/?api=1&amp;query=猜心泡芙+高雄">
-          View Cai Xin on Google Maps →
-        </a>
-      </p>
-    </article>
+      <!-- 猜心泡芙，介紹招牌金糖原味與輪替口味 -->
+      <article class="food-recommendation">
+        <h2>Cream Puffs at Cai Xin</h2>
+        <img class="food-detail-image"
+             src="../../images/cai-xin-cream-puffs.jpg"
+             alt="Cream puffs with crisp pastry shells"
+             loading="lazy">
 
-    <article class="food-recommendation">
-      <h2>Taiwanese Tea at Yu Dian Tea</h2>
-      <img class="food-detail-image"
-          src="../../images/yu-dian-tea.jpg"
-          alt="A takeaway tea drink from Yu Dian Tea"
-          loading="lazy">
+        <p>
+          Start with Golden Sugar Original (金糖原味), Cai Xin’s signature
+          cream puff. The crisp pastry shell is filled to order with a smooth
+          soy milk cream, so each bite starts with a crunch and finishes with
+          a mild soy milk flavor.
+        </p>
+        <p>
+          The other fillings rotate, which makes the day’s menu part of the
+          fun. Try the signature puff first, then pick a seasonal flavor from
+          the counter if you’d like to share a second one.
+        </p>
 
-      <p>
-        Yu Dian Tea’s signature Mongolian Fresh Milk Tea (蒙古鮮奶茶)
-        combines pu-erh tea with fresh milk. The pu-erh gives it an earthy
-        flavor that comes through even after the milk is added.
-      </p>
-      <p>
-        You can add tapioca pearls or chewy starch cubes called
-        <em>fen jiao</em> (粉角) at no extra charge. Try the starch cubes
-        if you’d like a different texture from the usual round pearls.
-        The shop is in Hamasen, so you can pick up a cup before heading
-        to the Gushan Ferry Pier.
-      </p>
-      <p>
-        <a class="arrow"
-          href="https://www.google.com/maps/search/?api=1&amp;query=御典茶+高雄">
-          View Yu Dian Tea on Google Maps →
-        </a>
-      </p>
-    </article>
-  </section>
-</main>
+        <p>
+          <a class="arrow"
+             href="https://www.google.com/maps/search/?api=1&amp;query=猜心泡芙+高雄">
+            View Cai Xin on Google Maps →
+          </a>
+        </p>
+      </article>
+
+      <!-- 御典茶，介紹蒙古鮮奶茶與可加的配料 -->
+      <article class="food-recommendation">
+        <h2>Taiwanese Tea at Yu Dian Tea</h2>
+        <img class="food-detail-image"
+             src="../../images/yu-dian-tea.jpg"
+             alt="A takeaway tea drink from Yu Dian Tea"
+             loading="lazy">
+
+        <p>
+          Yu Dian Tea’s signature Mongolian Fresh Milk Tea (蒙古鮮奶茶)
+          combines pu-erh tea with fresh milk. The pu-erh gives it an earthy
+          flavor that comes through even after the milk is added.
+        </p>
+
+        <!-- em 為粉角的羅馬拼音加上語意強調 -->
+        <p>
+          You can add tapioca pearls or chewy starch cubes called
+          <em>fen jiao</em> (粉角) at no extra charge. Try the starch cubes
+          if you’d like a different texture from the usual round pearls.
+          The shop is in Hamasen, so you can pick up a cup before heading
+          to the Gushan Ferry Pier.
+        </p>
+        <p>
+          <a class="arrow"
+             href="https://www.google.com/maps/search/?api=1&amp;query=御典茶+高雄">
+            View Yu Dian Tea on Google Maps →
+          </a>
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <!-- 共用頁尾，可返回首頁或直接跳到行程規劃頁的旅客服務區塊 -->
   <footer>
     <div class="wrap">
       <a class="brand" href="../../index.html">Explore <strong>Kaohsiung</strong></a>
