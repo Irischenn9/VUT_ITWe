@@ -263,7 +263,7 @@ footer .wrap { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space
 
 /* 文章內的圖組最多寬 720px，整組水平置中 */
 article.section.wrap > figure {
-  width: min(100%, 720px);
+  width: min(100%, 500px);
   margin: 24px auto;
   text-align: center;
 }
